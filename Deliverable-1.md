@@ -45,6 +45,9 @@ Como actores involucrados tendríamos:
 
 ## 3. Diagrama de clases
 
+<img width="706" height="495" alt="image" src="https://github.com/user-attachments/assets/27f408b3-182f-408f-a3f0-3c429ba6f36b" />
+
+LINK: https://drive.google.com/file/d/1pqTzfydfw1sBDq6zuuMMYLnoIKYbO5uU/view?usp=sharing
 
 ---
 
