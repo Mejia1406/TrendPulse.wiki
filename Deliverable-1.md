@@ -5,51 +5,43 @@
 <img width="367" height="215" alt="image" src="https://github.com/user-attachments/assets/01a65125-4357-4c98-a11a-e089b89fae2c" />
 
 
-## 2. Modelo verbal
+## 2. Verbal Model
 
-TrendPulse es una plataforma que recopila, organiza y analiza métricas de publicaciones para identificar tendencias en redes sociales, orientada a análisis estratégico y toma de decisiones. 
+TrendPulse is a platform that collects, organizes, and analyzes publication metrics to identify trends on social networks, aimed at strategic analysis and decision-making.
 
-### Alcance
+### Scope
 
-El alcance del proyecto es: 
+The scope of the project includes:
 
-- Captura de datos  
+-Data collection
+-Trend management
+-Structured data storage
+-Basic visualization
+-User management
 
-- Gestión de tendencias 
+### Actors
 
-- Almacenamiento estructurado 
+The involved actors are:
 
-- Visualización básica 
+-Administrator
+-Analyst User
 
-- Gestión de usuarios 
+### Benefits
 
-### Actores
+The main benefits of the proposal are:
 
-Como actores involucrados tendríamos: 
-
-- Administrador 
-
-- Usuario analista 
-
-### Beneficios
-
-- El beneficio de la propuesta es: 
-
-- Toma de decisiones informada 
-
-- Ahorro de tiempo 
-
-- Detección temprana de tendencias 
+-Informed decision-making
+-Time savings
+-Early trend detection
 
 
-
-## 3. Diagrama de clases
+## 3. Class Diagram
 <img width="652" height="627" alt="Diagrama de tendencias  drawio" src="https://github.com/user-attachments/assets/33a63322-8f23-4484-aad9-386a739b51a0" />
 
 LINK: https://drive.google.com/file/d/1pqTzfydfw1sBDq6zuuMMYLnoIKYbO5uU/view?usp=sharing
 
----
 
-## 4. Diagrama de arquitectura
+## 4. Architecture Diagram
 
 
+LINK:https://drive.google.com/file/d/1w4TSYJBnYaKBQcoS7MBtOFAoGvE3bCc1/view?usp=sharing
