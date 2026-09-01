@@ -2,8 +2,8 @@
 
 ## 1. Logo del equipo
 
+<img width="367" height="215" alt="image" src="https://github.com/user-attachments/assets/8d354afc-3f39-4bc2-8bd5-b03fd99892f6" />
 
----
 
 ## 2. Modelo verbal
 
