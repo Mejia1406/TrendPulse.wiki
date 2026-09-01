@@ -41,7 +41,7 @@ Como actores involucrados tendríamos:
 
 - Detección temprana de tendencias 
 
----
+
 
 ## 3. Diagrama de clases
 <img width="652" height="627" alt="Diagrama de tendencias  drawio" src="https://github.com/user-attachments/assets/33a63322-8f23-4484-aad9-386a739b51a0" />
@@ -52,5 +52,5 @@ LINK: https://drive.google.com/file/d/1pqTzfydfw1sBDq6zuuMMYLnoIKYbO5uU/view?usp
 
 ## 4. Diagrama de arquitectura
 
-<img width="1186" height="1650" alt="Arquitectura drawio (2)" src="https://github.com/user-attachments/assets/6086ff44-0a25-450e-83c9-a938ab6f340a" />
+<img width="741" height="1031" alt="Arquitectura drawio (3)" src="https://github.com/user-attachments/assets/616c4a91-ef11-47e4-a982-3f5b8de03b1e" />
 
