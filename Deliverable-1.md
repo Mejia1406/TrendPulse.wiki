@@ -51,7 +51,9 @@ The main benefits of the proposal are:
 
 ## 4. Architecture Diagram
 
-<img width="1160" height="1600" alt="image" src="https://github.com/user-attachments/assets/adfda3ae-0c5a-4c1e-bbcc-c6e703cf9f54" />
+<img width="2990" height="4124" alt="Arquitectura (2)" src="https://github.com/user-attachments/assets/a6fa1a72-b8be-4e2d-887e-5137b13135e4" />
+
+
 
 
 - LINK:https://drive.google.com/file/d/1w4TSYJBnYaKBQcoS7MBtOFAoGvE3bCc1/view?usp=sharing
