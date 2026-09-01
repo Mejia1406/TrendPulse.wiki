@@ -1,6 +1,6 @@
 # Deliverable 1 - Part 1
 
-## 1. Logo del equipo
+## 1. Team Logo
 
 <img width="367" height="215" alt="image" src="https://github.com/user-attachments/assets/01a65125-4357-4c98-a11a-e089b89fae2c" />
 
