@@ -44,8 +44,7 @@ Como actores involucrados tendríamos:
 ---
 
 ## 3. Diagrama de clases
-
-https://drive.google.com/file/d/1pqTzfydfw1sBDq6zuuMMYLnoIKYbO5uU/view?usp=sharing
+<img width="652" height="627" alt="Diagrama de tendencias  drawio" src="https://github.com/user-attachments/assets/33a63322-8f23-4484-aad9-386a739b51a0" />
 
 LINK: https://drive.google.com/file/d/1pqTzfydfw1sBDq6zuuMMYLnoIKYbO5uU/view?usp=sharing
 
