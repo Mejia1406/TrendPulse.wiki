@@ -2,7 +2,7 @@
 
 ## 1. Logo del equipo
 
-<img width="367" height="215" alt="image" src="https://github.com/user-attachments/assets/8d354afc-3f39-4bc2-8bd5-b03fd99892f6" />
+<img width="367" height="215" alt="image" src="https://github.com/user-attachments/assets/01a65125-4357-4c98-a11a-e089b89fae2c" />
 
 
 ## 2. Modelo verbal
@@ -45,7 +45,7 @@ Como actores involucrados tendríamos:
 
 ## 3. Diagrama de clases
 
-<img width="706" height="495" alt="image" src="https://github.com/user-attachments/assets/27f408b3-182f-408f-a3f0-3c429ba6f36b" />
+https://drive.google.com/file/d/1pqTzfydfw1sBDq6zuuMMYLnoIKYbO5uU/view?usp=sharing
 
 LINK: https://drive.google.com/file/d/1pqTzfydfw1sBDq6zuuMMYLnoIKYbO5uU/view?usp=sharing
 
