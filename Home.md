@@ -8,9 +8,10 @@ TrendPulse is a web platform designed to collect, organize, and analyze social m
 - Samuel Moncada
 - Sara Hurtado
 
+## Deliverable
+
+- [Deliverable 1](https://github.com/Mejia1406/TrendPulse/wiki/Deliverable-1)
+
 ## Documentation
 
-- [Deliverable](https://github.com/Mejia1406/TrendPulse/wiki/Deliverable-1)
-- [Programming Style Guide](Programming-Style-Guide)
-- [Programming Rules](Programming-Rules)
 - [Screenshots](Screenshots)
