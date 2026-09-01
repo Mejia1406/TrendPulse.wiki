@@ -13,35 +13,43 @@ TrendPulse is a platform that collects, organizes, and analyzes publication metr
 
 The scope of the project includes:
 
--Data collection
--Trend management
--Structured data storage
--Basic visualization
+- Data collection
+
+- Trend management
+
+- Structured data storage
+
+- Basic visualization
+
 -User management
 
 ### Actors
 
 The involved actors are:
 
--Administrator
--Analyst User
+- Administrator
+
+- Analyst User
 
 ### Benefits
 
 The main benefits of the proposal are:
 
--Informed decision-making
--Time savings
--Early trend detection
+- Informed decision-making
+
+- Time savings
+
+- Early trend detection
 
 
 ## 3. Class Diagram
 <img width="652" height="627" alt="Diagrama de tendencias  drawio" src="https://github.com/user-attachments/assets/33a63322-8f23-4484-aad9-386a739b51a0" />
 
-LINK: https://drive.google.com/file/d/1pqTzfydfw1sBDq6zuuMMYLnoIKYbO5uU/view?usp=sharing
+
+- LINK: https://drive.google.com/file/d/1pqTzfydfw1sBDq6zuuMMYLnoIKYbO5uU/view?usp=sharing
 
 
 ## 4. Architecture Diagram
 
 
-LINK:https://drive.google.com/file/d/1w4TSYJBnYaKBQcoS7MBtOFAoGvE3bCc1/view?usp=sharing
+- LINK:https://drive.google.com/file/d/1w4TSYJBnYaKBQcoS7MBtOFAoGvE3bCc1/view?usp=sharing
