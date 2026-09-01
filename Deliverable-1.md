@@ -43,7 +43,7 @@ The main benefits of the proposal are:
 
 
 ## 3. Class Diagram
-<img width="652" height="627" alt="Diagrama de tendencias  drawio" src="https://github.com/user-attachments/assets/33a63322-8f23-4484-aad9-386a739b51a0" />
+<img width="600" height="991" alt="Diagrama de tendencias  drawio" src="https://github.com/user-attachments/assets/33a63322-8f23-4484-aad9-386a739b51a0" />
 
 
 - LINK: https://drive.google.com/file/d/1pqTzfydfw1sBDq6zuuMMYLnoIKYbO5uU/view?usp=sharing
@@ -51,7 +51,7 @@ The main benefits of the proposal are:
 
 ## 4. Architecture Diagram
 
-<img width="2990" height="4124" alt="Arquitectura (2)" src="https://github.com/user-attachments/assets/a6fa1a72-b8be-4e2d-887e-5137b13135e4" />
+<img width="800" height="991" alt="Arquitectura (2)" src="https://github.com/user-attachments/assets/a6fa1a72-b8be-4e2d-887e-5137b13135e4" />
 
 
 
