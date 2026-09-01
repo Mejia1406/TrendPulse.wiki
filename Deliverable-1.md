@@ -51,5 +51,7 @@ The main benefits of the proposal are:
 
 ## 4. Architecture Diagram
 
+<img width="1346" height="1856" alt="Arquitectura drawio (4)" src="https://github.com/user-attachments/assets/4a15437b-1693-4b25-91d5-21108ab91aae" />
+
 
 - LINK:https://drive.google.com/file/d/1w4TSYJBnYaKBQcoS7MBtOFAoGvE3bCc1/view?usp=sharing
