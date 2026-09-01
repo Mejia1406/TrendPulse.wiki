@@ -51,5 +51,6 @@ LINK: https://drive.google.com/file/d/1pqTzfydfw1sBDq6zuuMMYLnoIKYbO5uU/view?usp
 ---
 
 ## 4. Diagrama de arquitectura
+<img width="1482" height="2062" alt="Arquitectura drawio (1)" src="https://github.com/user-attachments/assets/331f5f97-a969-4293-97b8-56f47dcf8681" />
 
 
