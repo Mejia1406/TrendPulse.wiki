@@ -1,4 +1,4 @@
-# Back-end Programming Style Guide
+# Backend Programming Style Guide
 
 > **Project:** TrendPulse Backend — Nest.js 12 + TypeScript + TypeORM  
 > **Selected linter:** **Oxlint** (`oxlint` v1.58.0) with the `oxlint-tsgolint` plugin  
