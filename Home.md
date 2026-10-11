@@ -16,3 +16,4 @@ TrendPulse is a web platform designed to collect, organize, and analyze social m
 ## Documentation
 
 - [Screenshots](Screenshots)
+- [Programming Style Guide](https://github.com/Mejia1406/TrendPulse/wiki/Programming-Style-Guide)
