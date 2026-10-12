@@ -27,6 +27,9 @@ Describes the internal layers of the Vue.js project and how the client interacts
 ---
 
 ### 2.3 Backend Architecture Diagram (REST API)
+<img width="1300" height="800" alt="Backend Arquitecture-Página-1 drawio" src="https://github.com/user-attachments/assets/f75147ab-6876-478f-a9c1-b2cf11ecc2f0" />
+
+
 
 Illustrates the NestJS layers (Controllers → Services → TypeORM → Database) and the authentication/authorization flow.
 
