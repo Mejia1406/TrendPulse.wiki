@@ -1,4 +1,3 @@
-# Backend Programming Style Guide
 # TrendPulse — Project Style Guide
 
 > **Project:** TrendPulse — social media trend analytics platform (monorepo).
