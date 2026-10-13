@@ -22,6 +22,7 @@
 
 
 LINK: https://drive.google.com/file/d/1bihoqV990X0p1hQ-WTKEdyxU9MInymMx/view?usp=sharing
+
 ---
 
 ### 2.2 Frontend Architecture Diagram (SPA)
