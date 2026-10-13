@@ -1,28 +1,37 @@
 # Backend Programming Style Guide
+# TrendPulse — Project Style Guide
 
-> **Project:** TrendPulse Backend — Nest.js 12 + TypeScript + TypeORM  
-> **Selected linter:** **Oxlint** (`oxlint` v1.58.0) with the `oxlint-tsgolint` plugin  
-> **Selected formatter:** **Prettier** (`prettier` v3.4.2)
+> **Project:** TrendPulse — social media trend analytics platform (monorepo).
+> **Backend:** Nest.js 12 + TypeScript + TypeORM · **Frontend:** Vue 3 + TypeScript + Pinia + Vite.
+> **Linter:** **Oxlint** (both apps) · **Formatter:** **Prettier** (both apps) · **Frontend also runs ESLint** for Vue-specific rules.
+> **Purpose:** One style guide for the **whole project**. It describes the tools, configuration, scripts, and conventions for both `backend/` and `frontend/`, and it is explicit about where the two differ.
 
----
-
-## 1. What tool do we use and why?
-
-In the project, we chose **Oxlint** as the linter because:
-
-- It is **faster** than traditional ESLint (it is written in Rust).
-- It has official support for **TypeScript** rules and the `tsgolint` plugin.
-- It integrates with **Vitest** (our test runner) and with `--type-aware`, so it analyzes **actual types** and not only syntax.
-
-As the **formatter**, we use **Prettier** to standardize the visual code style (quotes, trailing commas, line breaks).
+This document generalizes the previous *Backend Style Guide*. The backend rules still hold; here they sit next to their frontend counterparts so a developer touching either side knows exactly what to run and how to write code.
 
 ---
 
-## 2. Project configuration files
+## 1. What tools do we use and why?
 
-### 2.1 `.oxlintrc.json` (active linter rules)
+Both apps share the same philosophy but configure the tools for their own environment.
 
-Location: [`.oxlintrc.json`](../backend/.oxlintrc.json)
+| Concern | Backend (`backend/`) | Frontend (`frontend/`) |
+|---|---|---|
+| **Linter** | Oxlint `--type-aware` with `oxlint-tsgolint` | Oxlint (plugins: `eslint`, `typescript`, `unicorn`, `oxc`, `vue`) **+ ESLint** for Vue/TS rules |
+| **Formatter** | Prettier | Prettier |
+| **Environment** | `node` | `browser` |
+| **Test runner** | Vitest (+ `supertest` for e2e) | Vitest |
+
+Why **Oxlint**: it is written in Rust, so it is much faster than plain ESLint, it has first-class TypeScript support, and in the backend `--type-aware` analyzes real types, not just syntax.
+
+Why the frontend **also** runs ESLint: Vue Single-File Components (`.vue`) need Vue-aware linting (`eslint-plugin-vue`) that Oxlint complements but does not fully replace. The frontend therefore runs **Oxlint first, then ESLint** (see §3). `eslint-config-prettier` is included so ESLint never fights Prettier over formatting.
+
+Why **Prettier**: a single, non-negotiable visual style (quotes, commas, line width) so diffs stay clean and nobody argues about formatting.
+
+---
+
+## 2. Configuration files
+
+### 2.1 Backend linter — `backend/.oxlintrc.json`
 
 ```json
 {
@@ -31,119 +40,185 @@ Location: [`.oxlintrc.json`](../backend/.oxlintrc.json)
     "typescript/no-explicit-any": "off",
     "typescript/no-floating-promises": "error"
   },
-  "env": {
-    "node": true
-  }
+  "env": { "node": true }
 }
 ```
-
-Rule explanation:
 
 | Rule | Value | Explanation |
 |---|---|---|
-| `typescript/no-explicit-any` | `off` | Allows the use of `any` temporarily. **IMPORTANT**: It is allowed, but it **must** be avoided whenever possible — course "dictatorship" rule: use concrete types or `unknown`. |
-| `typescript/no-floating-promises` | `error` | **WARNING, THIS IS DETECTED AS AN ERROR.** There can never be a promise without `await` or `.catch()`. If you write an async function and do not wait for its result, the linter stops the build. This is the main safeguard against asynchronous bugs. |
-| `env: { node: true }` | — | Tells the linter that the environment is Node.js, so variables such as `process`, `__dirname`, and `Buffer` are not considered "undefined". |
+| `typescript/no-explicit-any` | `off` | `any` is tolerated but must be avoided — prefer concrete types or `unknown`. |
+| `typescript/no-floating-promises` | `error` | **Build-breaking.** Every promise must be `await`ed or handled. Main guard against async bugs. |
+| `env.node` | `true` | Node globals (`process`, `__dirname`, `Buffer`) are known, not "undefined". |
 
-### 2.2 `.prettierrc` (visual code style)
-
-Location: [`.prettierrc`](../backend/.prettierrc)
+### 2.2 Frontend linter — `frontend/.oxlintrc.json`
 
 ```json
 {
-  "singleQuote": true,
-  "trailingComma": "all"
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "vue"],
+  "env": { "browser": true },
+  "categories": { "correctness": "error" }
 }
 ```
 
-Explanation:
-
-| Rule | Value | What it means |
+| Setting | Value | Explanation |
 |---|---|---|
-| `singleQuote` | `true` | Use **single quotes** `'hello'`, never double quotes `"hello"`. |
-| `trailingComma` | `"all"` | Add a **trailing comma** after the last property/member of objects, arrays, multiline imports, etc. This helps produce cleaner Git diffs. |
+| `plugins` | eslint, typescript, unicorn, oxc, **vue** | Enables Vue SFC linting plus general correctness rules. |
+| `env.browser` | `true` | Browser globals (`window`, `document`, `localStorage`) are known. |
+| `categories.correctness` | `error` | The whole "correctness" category is treated as errors — likely-bug patterns fail the lint. |
 
----
+### 2.3 Frontend ESLint — `frontend/eslint.config.ts`
 
-## 3. `package.json` scripts — when to use each one
+Flat config that composes: Vue essential rules + `vueTsConfigs.recommended` + the Oxlint config (so both agree) + `eslint-config-prettier` last (formatting is Prettier's job). It lints `**/*.{vue,ts,mts,tsx}` and ignores `dist/`, `dist-ssr/`, `coverage/`.
 
-Location: [`package.json`](../backend/package.json) scripts `#L10-L22`:
+### 2.4 Formatter — Prettier (per app)
 
-| Command | What it does | When to use it |
-|---|---|---|
-| `npm run lint` | Runs `oxlint --type-aware src/ test/` (linting WITH types, mainly over source code and tests) | **Before every commit** and **before pushing**. If `lint` does not pass, **the code must not be pushed**. |
-| `npm run format` | Runs `prettier --write "src/**/*.ts" "test/**/*.ts"` — **rewrites** all `.ts` files using the correct style. | After creating/modifying any Backend `.ts` file. Or when the linter complains about visual style. |
-| `npm run build` | Compiles Nest.js using `nest build`. It first validates that TypeScript compiles correctly. | Before running `start:prod` or deploying to GCP. |
-| `npm run seed` | Runs the seeders (`nest start --entryFile seeders/seed`) — populates the database with demo data. | Only **once** after deleting `database.sqlite` or deploying a new environment. |
-
-### Recommended workflow BEFORE pushing code:
-
-```bash
-npm run format    # 1. format
-npm run lint      # 2. lint + types
-npm run test      # 3. (optional) run tests
-npm run build     # 4. compile — make sure TS has 0 errors
+Backend — `backend/.prettierrc`:
+```json
+{ "singleQuote": true, "trailingComma": "all" }
 ```
 
+Frontend — `frontend/.prettierrc.json`:
+```json
+{ "semi": true, "singleQuote": true, "printWidth": 100 }
+```
+
+| Option | Backend | Frontend | Meaning |
+|---|---|---|---|
+| `singleQuote` | `true` | `true` | Single quotes `'like this'`. |
+| `trailingComma` | `"all"` | (default `"all"`) | Trailing comma after the last item → cleaner diffs. |
+| `semi` | (default `true`) | `true` | Always end statements with `;`. |
+| `printWidth` | 80 (default) | **100** | Max line length. **This is the one real difference**: backend wraps at 80, frontend at 100. |
+
+> **Takeaway:** quotes and commas are identical across apps; only the max line width differs (80 backend / 100 frontend). Always format with the app's own config — do not copy settings between folders.
+
 ---
 
-## 4. Implicit formatting rules (what Prettier does for us)
+## 3. `package.json` scripts — when to use each
 
-Even though they are not explicitly written in `.prettierrc`, Prettier with these base rules **enforces**:
+### Backend
+| Command | What it does | When |
+|---|---|---|
+| `npm run lint` | `oxlint --type-aware src/ test/` | Before every commit/push. If it fails, do not push. |
+| `npm run format` | `prettier --write "src/**/*.ts" "test/**/*.ts"` | After creating/editing any `.ts`. |
+| `npm run build` | `nest build` (validates TS compiles) | Before `start:prod` or deploy. |
+| `npm run test` | `vitest run` | Before pushing logic changes. |
+| `npm run seed` | `nest start --entryFile seeders/seed` | Once, to populate/reset demo data. |
 
-| Rule | Value in TrendPulse |
-|---|---|
-| Maximum line length | 80 (default) |
-| Indentation size | 2 spaces (NO tabs) |
-| Semicolons | Always (`;`) |
-| Parentheses in arrow functions with 1 parameter | Always `(x) => x` |
-| Spacing inside braces | `{ a: 1 }`, not `{a:1}` |
-| Final line break | Every `.ts` file ends with a final `\n` |
+### Frontend
+| Command | What it does | When |
+|---|---|---|
+| `npm run lint` | `run-s lint:oxlint lint:eslint` → Oxlint `--fix` **then** ESLint `--fix` | Before every commit/push. |
+| `npm run format` | `prettier --write src/` | After editing any `.vue`/`.ts`. |
+| `npm run type-check` | `vue-tsc --build` | To catch type errors across `.vue` + `.ts`. |
+| `npm run build` | `run-p type-check "build-only"` → type-check **and** Vite build | Before deploy. Fails if types fail. |
+| `npm run test` | `vitest run` | Before pushing. |
+| `npm run dev` | `vite` dev server (HMR) | Local development. |
+
+### Recommended workflow BEFORE pushing (run in the app you touched)
+```bash
+# Backend
+npm run format && npm run lint && npm run test && npm run build
+
+# Frontend
+npm run format && npm run lint && npm run type-check && npm run test && npm run build
+```
+If any step fails, fix it before pushing. CI (`.github/workflows/ci.yml`) enforces this.
 
 ---
 
-## 5. Standard "header" structure in each `.ts` file
+## 4. Implicit formatting rules (what Prettier enforces for us)
 
-**ALL** Backend source code files **must include** this comment structure (project standard, see [`users.controller.ts`](../backend/src/users/users.controller.ts#L1-L22)):
+| Rule | Backend | Frontend |
+|---|---|---|
+| Max line length | 80 | 100 |
+| Indentation | 2 spaces, no tabs | 2 spaces, no tabs |
+| Semicolons | always `;` | always `;` |
+| Quotes | single `'` | single `'` |
+| Trailing commas | all | all |
+| Arrow param parens | always `(x) => x` | always `(x) => x` |
+| Spacing in braces | `{ a: 1 }` | `{ a: 1 }` |
+| Final newline | yes | yes |
 
+Do not hand-format against these; let `npm run format` do it.
+
+---
+
+## 5. File header convention
+
+Both apps keep a short authorship + ordered-imports header. Keep external and internal imports in separate, labeled blocks and never mix them.
+
+Backend (`.ts`):
 ```ts
-// First Name Last Name, First Name Last Name, First Name Last Name   ← team members who modified it
-// external imports                                                   ← npm libraries (@nestjs/*, bcrypt, etc.)
-
-import { ... } from '@nestjs/common';
+// First Last, First Last            ← team members who modified it
+// external imports
+import { Injectable } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
-
-// internal imports                                                   ← project files (./something.js)
-
+// internal imports
 import { UsersService } from './users.service.js';
 import { CreateUserDto } from './dto/create-user.dto.js';
 ```
 
-Course "dictatorship" rule:
+Frontend (`.vue` / `.ts`):
+```ts
+// First Last                        ← author
+// external imports
+import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+// internal imports
+import { AuthService } from '@/services/AuthService';
+import type { LoginDTO } from '@/dtos/LoginDTO';
+```
 
-- **Never mix** external and internal imports in the same section.
-- **Always** include the team-member author header using the required name format.
+Rules:
+- **Never mix** external (npm) and internal (project) imports in the same block.
+- **Always** include the author header.
+- Backend imports internal files with the `.js` extension (ESM/NodeNext). Frontend imports with the **`@/`** path alias — never long `../../../` chains.
 
 ---
 
-## 6. Manually applied "linter-style" naming rules
+## 6. Naming conventions (and where the two apps differ)
 
-(These are NOT automatically checked by Oxlint, but they are part of the course style guide):
+Most naming is shared, but **file naming differs by app** and that difference is intentional — follow the convention of the folder you are in.
 
-| Category | Rule | Correct example | Incorrect example |
+| Category | Rule | Backend example | Frontend example |
 |---|---|---|---|
-| **Files** | `kebab-case.lowercase.thing.ts` | `create-user.dto.ts` | `CreateUserDTO.ts` / `createUserDto.ts` |
-| **Classes** | `PascalCase` | `UsersService`, `CreateUserDto` | `users_service`, `UserDTO` |
-| **Methods / properties / variables** | `camelCase` | `getAll()`, `findByEmail()` | `Get_All()`, `FindById()` |
-| **Constants** | `UPPER_SNAKE_CASE` (if global) | `const JWT_EXPIRES_IN = '24h'` | `const expiresIn = '24h'` |
-| **Decorators** | Keep each decorator on its own line | `@Get()`, `@UseGuards(...)` | — |
-| **Booleans** | Prefix with `is` / `has` / `can` | `const isAuthenticated = ...` | `const auth = ...` |
-| **Endpoints @Controller('XXX')** | Plural `snake_case` without `/` or `api` prefix | `@Controller('social-media')` | `@Controller('/SocialMedia/')` / `@Controller('api/social-media')` |
+| **Classes** | `PascalCase` | `UsersService`, `CreateUserDto` | `TrendService`, `BaseService` |
+| **Methods / vars** | `camelCase` | `findByEmail()` | `getTopByViews()` |
+| **Constants (global)** | `UPPER_SNAKE_CASE` | `JWT_EXPIRES_IN` | `TOKEN_KEY`, `USER_KEY` |
+| **Booleans** | prefix `is` / `has` / `can` | `isPasswordValid` | `isAuthenticated`, `isAdmin` |
+| **Interfaces** | `PascalCase`, suffix `Interface` (frontend) | — | `UserInterface`, `TrendInterface` |
+| **DTO types** | `PascalCase` | `CreateUserDto` | `CreateUserDTO`, `LoginDTO` |
+| **Files — backend** | `kebab-case.role.ts` | `create-user.dto.ts`, `users.service.ts` | — |
+| **Files — frontend** | `PascalCase` for classes/components/types; `camelCase` for plain utils | — | `TrendService.ts`, `UserInterface.ts`, `LoginView.vue`, `formatNumber.ts` |
+| **Vue components** | `PascalCase.vue` | — | `BaseButton.vue`, `AppHeader.vue` |
+| **Pinia stores** | `use*Store` factory | — | `useAuthStore` |
+| **Backend endpoints** | `@Controller('plural')`, `kebab-case`, no `/` or `api` prefix | `@Controller('social-media')` | — |
+
+> ⚠️ **Important consistency note:** backend files are `kebab-case` (`create-user.dto.ts`) while frontend files are mostly `PascalCase` (`CreateUserDTO.ts`). This is a deliberate per-app convention. Do **not** rename files to "unify" them across apps. On Windows, be especially careful with casing: an import like `@/utils/formatters/formatNumber` must match the real filename exactly, because the dev/build tooling is case-sensitive even when the filesystem is not.
 
 ---
 
-## 7. Useful VSCode shortcuts
+## 7. Editor setup (VS Code)
 
-1. **Format the current file with Prettier** → `Shift + Alt + F` (make sure Prettier is set as the default formatter for TypeScript).
-2. **Fix all auto-fixable lint problems** → `Ctrl + .` and select "Fix all auto-fixable problems".
-3. **Run lint from the terminal and see which files fail** → `npm run lint` (if nothing is displayed, everything is OK).
+Recommended for everyone on the team:
+
+1. **Extensions:** Prettier, Oxlint, and **Vue - Official (Volar)** for the frontend (disable Vetur).
+2. **Format on save** with Prettier as the default TS/Vue formatter, or `Shift + Alt + F` to format the current file.
+3. **Fix auto-fixable lint issues:** `Ctrl + .` → "Fix all auto-fixable problems".
+4. **Run lint from the terminal:** `npm run lint` in the relevant app (no output = all good).
+5. Make sure the editor picks up the **per-app** Prettier config (open the subfolder, or rely on the nearest `.prettierrc*`), so backend files wrap at 80 and frontend at 100.
+
+---
+
+## 8. Quick reference
+
+| I'm about to… | Backend | Frontend |
+|---|---|---|
+| Format my code | `npm run format` | `npm run format` |
+| Lint my code | `npm run lint` | `npm run lint` (Oxlint → ESLint) |
+| Check types | `npm run build` | `npm run type-check` |
+| Build for prod | `npm run build` | `npm run build` |
+| Max line width | 80 | 100 |
+| File naming | `kebab-case.role.ts` | `PascalCase` (classes/components) |
+| Lint environment | `node` | `browser` |
