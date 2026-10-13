@@ -14,6 +14,9 @@
 
 ### 2.1 Simplified Client ↔ SPA ↔ REST API ↔ Database Diagram
 
+<img width="1300" height="800" alt="Frontend + Backend drawio" src="https://github.com/user-attachments/assets/e524a417-1406-4fbf-8844-4cf19614b1af" />
+
+
 Provides a high-level overview of how the different components interact without detailing their internal layers.
 
 **Brief Legend:**
@@ -22,10 +25,12 @@ Provides a high-level overview of how the different components interact without 
 
 ### 2.2 Frontend Architecture Diagram (SPA)
 
-Describes the internal layers of the Vue.js project and how the client interacts with the static resource server (Vite / Nginx / GCP).
+<img width="1300" height="800" alt="Frontennd Arquitectura drawio" src="https://github.com/user-attachments/assets/7305bc9a-dbeb-45ba-81a4-5bf34ed2fb26" />
 
 https://drive.google.com/file/d/1w4TSYJBnYaKBQcoS7MBtOFAoGvE3bCc1/view?usp=sharing
 
+
+Describes the internal layers of the Vue.js project and how the client interacts with the static resource server (Vite / Nginx / GCP).
 ---
 
 ### 2.3 Backend Architecture Diagram (REST API)
