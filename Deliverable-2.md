@@ -1,4 +1,4 @@
-# Deliverable 2
+# Deliverable 1 - Part 2
 
 > **Team Members:** Athina Cappelletti, Samuel Moncada, Sara Hurtado  
 > **Course:** Full-Stack Application Fundamentals  
