@@ -21,9 +21,6 @@
 <img width="1300" height="800" alt="Frontend + Backend drawio" src="https://github.com/user-attachments/assets/e524a417-1406-4fbf-8844-4cf19614b1af" />
 
 
-Provides a high-level overview of how the different components interact without detailing their internal layers.
-
-**Brief Legend:**
 
 ---
 
@@ -34,7 +31,6 @@ Provides a high-level overview of how the different components interact without 
 https://drive.google.com/file/d/1w4TSYJBnYaKBQcoS7MBtOFAoGvE3bCc1/view?usp=sharing
 
 
-Describes the internal layers of the Vue.js project and how the client interacts with the static resource server (Vite / Nginx / GCP).
 ---
 
 ### 2.3 Backend Architecture Diagram (REST API)
@@ -42,6 +38,4 @@ Describes the internal layers of the Vue.js project and how the client interacts
 
 https://drive.google.com/file/d/1w4YsTlnMnFpu3ibF9W3sNUQMv7lea-iN/view?usp=sharing
 
-Illustrates the NestJS layers (Controllers → Services → TypeORM → Database) and the authentication/authorization flow.
 
-**Backend Diagram Principles:**
