@@ -8,6 +8,10 @@
 
 ## 1. Domain Class Diagram (Models)
 
+<img width="1300" height="800" alt="Diagrama de tendencias  drawio" src="https://github.com/user-attachments/assets/c04939f3-6e37-4f3b-b231-40af31497f10" />
+
+
+
 ---
 
 ## 2. Architecture Diagrams
