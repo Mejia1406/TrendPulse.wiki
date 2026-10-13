@@ -24,6 +24,8 @@ Provides a high-level overview of how the different components interact without 
 
 Describes the internal layers of the Vue.js project and how the client interacts with the static resource server (Vite / Nginx / GCP).
 
+https://drive.google.com/file/d/1w4TSYJBnYaKBQcoS7MBtOFAoGvE3bCc1/view?usp=sharing
+
 ---
 
 ### 2.3 Backend Architecture Diagram (REST API)
